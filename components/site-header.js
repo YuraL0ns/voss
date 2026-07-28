@@ -10,6 +10,7 @@ const links = [
   { href: "/events", label: "События" },
   { href: "/posts", label: "Публикации" },
   { href: "/ambassadors", label: "Амбассадоры" },
+  { href: "/team", label: "Команда" },
   { href: "/about", label: "О нас" },
   { href: "/contacts", label: "Контакты" },
 ];

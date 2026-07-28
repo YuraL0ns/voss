@@ -19,6 +19,7 @@ export function SiteFooter() {
           <span>Сайт</span>
           <Link href="/events">События</Link>
           <Link href="/posts">Публикации</Link>
+          <Link href="/team">Команда</Link>
           <Link href="/about">О нас</Link>
         </div>
         <div>
