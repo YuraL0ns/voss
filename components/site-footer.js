@@ -6,17 +6,39 @@ export function SiteFooter() {
   return (
     <footer className="site-footer page-gutter">
       <div className="footer-brand">
-        <Image src="/media/brand/voss-logo.svg" alt="ВоСС" width={170} height={70} />
+        <Image
+          src="/media/brand/voss-logo.svg"
+          alt="ВоСС"
+          width={170}
+          height={70}
+        />
         <p>Сообщество спортивных событий Вологодской области.</p>
       </div>
       <div className="footer-nav">
-        <div><span>Сайт</span><Link href="/events">События</Link><Link href="/posts">Публикации</Link><Link href="/about">О нас</Link></div>
-        <div><span>Сообщество</span><Link href="/ambassadors">Амбассадоры</Link><Link href="/contacts">Волонтёры</Link><Link href="/contacts">Партнёрам</Link></div>
-        <div><span>Мы на связи</span><a href="https://vk.com/" target="_blank" rel="noreferrer">ВКонтакте <ArrowIcon /></a><a href="https://t.me/" target="_blank" rel="noreferrer">Telegram <ArrowIcon /></a></div>
+        <div>
+          <span>Сайт</span>
+          <Link href="/events">События</Link>
+          <Link href="/posts">Публикации</Link>
+          <Link href="/about">О нас</Link>
+        </div>
+        <div>
+          <span>Сообщество</span>
+          <Link href="/ambassadors">Амбассадоры</Link>
+          <Link href="/contacts">Волонтёры</Link>
+          <Link href="/contacts">Партнёрам</Link>
+        </div>
+        <div>
+          <span>Мы на связи</span>
+          <a href="https://vk.com/" target="_blank" rel="noreferrer">
+            ВКонтакте <ArrowIcon />
+          </a>
+          <a href="https://t.me/" target="_blank" rel="noreferrer">
+            Telegram <ArrowIcon />
+          </a>
+        </div>
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} АНО «ВоСС»</span>
-        <span>Концепт публичного сайта</span>
       </div>
     </footer>
   );
