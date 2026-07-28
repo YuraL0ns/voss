@@ -299,9 +299,35 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .person-card-content h2 { margin: 8px 0 12px; font-family: var(--font-display); font-size: clamp(25px, 2.6vw, 42px); font-weight: 400; line-height: 1; text-transform: uppercase; }
 .person-card-content p { max-height: 0; margin: 0; overflow: hidden; opacity: 0; font-size: 12px; transition: .35s ease; }
 .person-card:hover p, .person-card:focus-within p { max-height: 120px; opacity: .8; }
+.person-card-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; }
+.person-card-link svg { width: 20px; transition: transform .2s ease; }
+.person-card:hover .person-card-link svg { transform: translateX(5px); }
 .ambassador-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: end; padding: clamp(40px, 7vw, 100px); margin-top: 12px; border-radius: var(--radius); color: #fff; background: var(--red); }
 .ambassador-cta h2 { margin: 0; font-family: var(--font-display); font-size: clamp(44px, 7vw, 110px); font-weight: 400; line-height: .9; text-transform: uppercase; }
 .ambassador-cta p { max-width: 500px; }
+.team-section { padding-block: clamp(70px, 10vw, 140px); }
+.team-heading { align-items: end; }
+.team-heading > p { max-width: 520px; margin: 0 0 10px; color: var(--graphite); }
+.team-grid { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 45px; border-top: 1px solid var(--line); }
+.team-card { min-height: 180px; display: grid; grid-template-columns: 70px 1fr; align-items: end; gap: 20px; padding: 28px; border-bottom: 1px solid var(--line); }
+.team-card:nth-child(odd) { border-right: 1px solid var(--line); }
+.team-number { align-self: start; color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: .1em; }
+.team-card h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: clamp(30px, 3vw, 48px); font-weight: 400; line-height: .95; }
+.team-card p { max-width: 390px; margin: 0; color: var(--graphite); font-size: 13px; }
+.ambassador-profile { min-height: 760px; display: grid; grid-template-columns: .92fr 1.08fr; padding-top: 12px; }
+.ambassador-profile-photo { position: relative; min-height: 680px; overflow: hidden; border-radius: var(--radius) 0 0 var(--radius); }
+.ambassador-profile-photo img { object-fit: cover; }
+.ambassador-profile-photo::after { position: absolute; inset: 55% 0 0; content: ""; background: linear-gradient(transparent, rgba(0,0,0,.58)); }
+.ambassador-profile-photo > span { position: absolute; z-index: 1; left: 24px; bottom: 24px; padding: 10px 14px; border-radius: 999px; color: #fff; background: rgba(0,0,0,.35); backdrop-filter: blur(8px); font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+.ambassador-profile-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(40px, 7vw, 110px); border-radius: 0 var(--radius) var(--radius) 0; background: #fff; }
+.back-link { margin-bottom: clamp(50px, 8vw, 110px); color: var(--graphite); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.ambassador-profile-copy h1 { max-width: 780px; margin: 18px 0 28px; font-size: clamp(58px, 7vw, 112px); line-height: .82; }
+.profile-lead { max-width: 650px; color: var(--graphite); font-size: clamp(18px, 2vw, 26px); }
+.ambassador-profile-copy blockquote { max-width: 650px; margin: 45px 0 0; padding-left: 24px; border-left: 3px solid var(--red); font-family: var(--font-display); font-size: clamp(24px, 2.5vw, 38px); line-height: 1.05; }
+.profile-actions { display: flex; align-items: center; gap: 24px; margin-top: 45px; }
+.profile-mission { display: grid; grid-template-columns: .4fr 1fr; gap: 50px; padding-block: clamp(70px, 10vw, 140px); }
+.profile-mission > span { color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.profile-mission p { max-width: 1000px; margin: 0; font-family: var(--font-display); font-size: clamp(38px, 5vw, 78px); line-height: .98; }
 
 .contact-card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .contact-card { min-height: 230px; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(24px, 4vw, 50px); border-radius: var(--radius); background: #fff; }
@@ -412,6 +438,15 @@ textarea.field { min-height: 105px; resize: vertical; }
   .person-card { min-height: 72dvh; }
   .person-card p { max-height: 120px; opacity: .8; }
   .ambassador-cta { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+  .team-card:nth-child(odd) { border-right: 0; }
+  .team-card { grid-template-columns: 44px 1fr; padding-inline: 0; }
+  .ambassador-profile { grid-template-columns: 1fr; }
+  .ambassador-profile-photo { min-height: 500px; border-radius: var(--radius) var(--radius) 0 0; }
+  .ambassador-profile-copy { padding: 38px 24px; border-radius: 0 0 var(--radius) var(--radius); }
+  .back-link { margin-bottom: 60px; }
+  .profile-actions { align-items: flex-start; flex-direction: column; }
+  .profile-mission { grid-template-columns: 1fr; gap: 24px; }
   .contact-card-grid, .contact-form, .about-grid { grid-template-columns: 1fr; }
   .contact-form { gap: 45px; }
   .about-photo { min-height: 65dvh; }
