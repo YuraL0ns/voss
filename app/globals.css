@@ -206,8 +206,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .accent-navy .event-date-box { background: var(--navy); }
 .accent-cream .event-date-box { background: var(--linen); color: var(--ink); }
 
-.manifesto { position: relative; min-height: 600px; display: grid; grid-template-columns: .75fr 1fr .72fr; align-items: center; gap: clamp(25px, 5vw, 90px); padding: clamp(40px, 7vw, 100px); overflow: hidden; border-radius: var(--radius); background: var(--red); color: #fff; }
-.manifesto-pattern svg { width: 100%; color: rgba(255,255,255,.9); stroke-width: 1.2; }
+.manifesto { position: relative; min-height: 600px; display: grid; grid-template-columns: 1fr .72fr; align-items: center; gap: clamp(25px, 5vw, 90px); padding: clamp(40px, 7vw, 100px); overflow: hidden; border-radius: var(--radius); background: var(--red); color: #fff; }
 .manifesto-copy > p { max-width: 740px; font-size: clamp(34px, 4vw, 68px); }
 .manifesto-copy .button { margin-top: 36px; }
 .manifesto-stats { border-left: 1px solid rgba(255,255,255,.35); }
@@ -354,7 +353,7 @@ textarea.field { min-height: 105px; resize: vertical; }
   .event-grid { grid-template-columns: repeat(2, 1fr); }
   .post-grid { grid-template-columns: 1fr 1fr; }
   .post-card-1 { grid-row: auto; }
-  .manifesto { grid-template-columns: .55fr 1fr; }
+  .manifesto { grid-template-columns: 1fr; }
   .manifesto-stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); border-left: 0; border-top: 1px solid rgba(255,255,255,.35); }
   .contact-strip { grid-template-columns: 1fr auto; }
   .contact-strip-details { grid-column: 1 / -1; grid-row: 2; }
@@ -386,7 +385,6 @@ textarea.field { min-height: 105px; resize: vertical; }
   .event-card-featured { grid-column: auto; }
   .event-card-featured .event-card-image { aspect-ratio: 4 / 3; }
   .manifesto { grid-template-columns: 1fr; padding: 35px 24px; }
-  .manifesto-pattern { width: 55%; }
   .manifesto-stats { grid-template-columns: 1fr; }
   .manifesto-stats article { padding-left: 0; }
   .community-grid { grid-template-columns: 1fr; min-height: auto; }

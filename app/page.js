@@ -86,9 +86,6 @@ export default function HomePage() {
       </section>
 
       <section className="manifesto page-gutter">
-        <div className="manifesto-pattern" aria-hidden="true">
-          <BirdPattern />
-        </div>
         <div className="manifesto-copy">
           <span className="eyebrow">ВоСС — это больше, чем бег</span>
           <p>
