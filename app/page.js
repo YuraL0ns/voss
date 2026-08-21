@@ -1,8 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowIcon, BirdPattern, CalendarIcon, MapPinIcon } from "@/components/icons";
+import {
+  ArrowIcon,
+  BirdPattern,
+  CalendarIcon,
+  MapPinIcon,
+} from "@/components/icons";
 import { EventCard } from "@/components/event-card";
 import { events, posts } from "@/lib/content";
+import SliderHome from "@/components/slider-home";
 
 export default function HomePage() {
   return (
@@ -48,13 +54,19 @@ export default function HomePage() {
           <div className="hero-event-bottom">
             <div className="hero-event-date">
               <strong>11</strong>
-              <span>июля<br />2026</span>
+              <span>
+                июля
+                <br />
+                2026
+              </span>
             </div>
             <div>
               <span className="event-format">Трейл · Центр YES</span>
               <h2>ЛетоТрейл</h2>
             </div>
-            <span className="round-arrow"><ArrowIcon /></span>
+            <span className="round-arrow">
+              <ArrowIcon />
+            </span>
           </div>
         </Link>
 
@@ -64,11 +76,16 @@ export default function HomePage() {
         </div>
       </section>
 
+      <SliderHome />
+
       <section className="section page-gutter">
         <div className="section-heading">
           <div>
             <span className="eyebrow eyebrow-dark">Календарь 2026</span>
-            <h2>Твоя дорога<br />к стартам</h2>
+            <h2>
+              Твоя дорога
+              <br />к стартам
+            </h2>
           </div>
           <p>
             Выбирай свой формат — от семейного забега до большого трейлового
@@ -98,9 +115,18 @@ export default function HomePage() {
           </Link>
         </div>
         <div className="manifesto-stats">
-          <article><strong>9</strong><span>лет движения</span></article>
-          <article><strong>6</strong><span>стартов в сезоне</span></article>
-          <article><strong>4+</strong><span>лет самому юному участнику</span></article>
+          <article>
+            <strong>9</strong>
+            <span>лет движения</span>
+          </article>
+          <article>
+            <strong>6</strong>
+            <span>стартов в сезоне</span>
+          </article>
+          <article>
+            <strong>4+</strong>
+            <span>лет самому юному участнику</span>
+          </article>
         </div>
       </section>
 
@@ -122,9 +148,18 @@ export default function HomePage() {
             выбирай свой способ стать частью ВоСС.
           </p>
           <div className="community-links">
-            <Link href="/ambassadors"><span>01</span>Амбассадоры<ArrowIcon /></Link>
-            <a href="https://t.me/" target="_blank" rel="noreferrer"><span>02</span>Беговой чат<ArrowIcon /></a>
-            <Link href="/contacts"><span>03</span>Стать волонтёром<ArrowIcon /></Link>
+            <Link href="/ambassadors">
+              <span>01</span>Амбассадоры
+              <ArrowIcon />
+            </Link>
+            <a href="https://t.me/" target="_blank" rel="noreferrer">
+              <span>02</span>Беговой чат
+              <ArrowIcon />
+            </a>
+            <Link href="/volunteer">
+              <span>03</span>Стать волонтёром
+              <ArrowIcon />
+            </Link>
           </div>
         </div>
       </section>
@@ -133,7 +168,11 @@ export default function HomePage() {
         <div className="section-heading compact">
           <div>
             <span className="eyebrow eyebrow-dark">Журнал движения</span>
-            <h2>Люди. Маршруты.<br />Истории.</h2>
+            <h2>
+              Люди. Маршруты.
+              <br />
+              Истории.
+            </h2>
           </div>
           <Link className="button button-outline" href="/posts">
             Все публикации <ArrowIcon />
@@ -141,13 +180,27 @@ export default function HomePage() {
         </div>
         <div className="post-grid">
           {posts.map((post, index) => (
-            <Link className={`post-card post-card-${index + 1}`} href={`/posts/${post.slug}`} key={post.slug}>
+            <Link
+              className={`post-card post-card-${index + 1}`}
+              href={`/posts/${post.slug}`}
+              key={post.slug}
+            >
               <div className="post-image">
-                <Image src={post.image} alt="" fill sizes="(max-width: 800px) 100vw, 40vw" />
+                <Image
+                  src={post.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 800px) 100vw, 40vw"
+                />
               </div>
-              <div className="post-meta"><span>{post.category}</span><time>{post.date}</time></div>
+              <div className="post-meta">
+                <span>{post.category}</span>
+                <time>{post.date}</time>
+              </div>
               <h3>{post.title}</h3>
-              <span className="post-arrow"><ArrowIcon /></span>
+              <span className="post-arrow">
+                <ArrowIcon />
+              </span>
             </Link>
           ))}
         </div>
@@ -156,11 +209,21 @@ export default function HomePage() {
       <section className="contact-strip page-gutter">
         <div>
           <span className="eyebrow">Есть вопрос?</span>
-          <h2>Напиши нам.<br />Мы на связи.</h2>
+          <h2>
+            Напиши нам.
+            <br />
+            Мы на связи.
+          </h2>
         </div>
         <div className="contact-strip-details">
-          <span><CalendarIcon />Пн–Пт, 09:00–17:00</span>
-          <span><MapPinIcon />Вологда · Вологодская область</span>
+          <span>
+            <CalendarIcon />
+            Пн–Пт, 09:00–17:00
+          </span>
+          <span>
+            <MapPinIcon />
+            Вологда · Вологодская область
+          </span>
         </div>
         <Link className="button button-light" href="/contacts">
           Все контакты <ArrowIcon />

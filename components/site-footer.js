@@ -25,7 +25,7 @@ export function SiteFooter() {
         <div>
           <span>Сообщество</span>
           <Link href="/ambassadors">Амбассадоры</Link>
-          <Link href="/contacts">Волонтёры</Link>
+          <Link href="/volunteer">Волонтёры</Link>
           <Link href="/contacts">Партнёрам</Link>
         </div>
         <div>
