@@ -10,6 +10,10 @@ import { EventCard } from "@/components/event-card";
 import { events, posts } from "@/lib/content";
 import SliderHome from "@/components/slider-home";
 
+const preventDefault = (event) => {
+  event.preventDefault();
+};
+
 export default function HomePage() {
   return (
     <>
@@ -214,7 +218,50 @@ export default function HomePage() {
             <br />
             Мы на связи.
           </h2>
+          <p>
+            Оставь номер телефона — команда ВоСС свяжется с тобой и ответит на
+            вопросы.
+          </p>
         </div>
+        <div>
+          <form className="contact-strip-form">
+            <label className="contact-strip-field">
+              <span>Имя</span>
+              <input
+                type="text"
+                name="name"
+                placeholder="Ваше имя"
+                autoComplete="name"
+                required
+              />
+            </label>
+
+            <label className="contact-strip-field">
+              <span>Номер телефона</span>
+              <input
+                type="tel"
+                name="phone"
+                placeholder="+7 900 000-00-00"
+                autoComplete="tel"
+                required
+              />
+            </label>
+
+            <div className="contact-strip-form-bottom">
+              <label className="contact-strip-consent">
+                <input type="checkbox" name="consent" required />
+
+                <span>Принимаю условия обработки персональных данных</span>
+              </label>
+
+              <button className="button button-light" type="submit">
+                Отправить
+                <ArrowIcon />
+              </button>
+            </div>
+          </form>
+        </div>
+
         <div className="contact-strip-details">
           <span>
             <CalendarIcon />

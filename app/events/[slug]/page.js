@@ -26,15 +26,34 @@ export default async function EventPage({ params }) {
   return (
     <>
       <section className="detail-hero page-gutter">
-        <Image src={event.image} alt={`${event.title} — спортивное событие`} fill priority sizes="100vw" />
+        <Image
+          src={event.image}
+          alt={`${event.title} — спортивное событие`}
+          fill
+          priority
+          sizes="100vw"
+        />
         <div className="detail-hero-content">
-          <div className="breadcrumbs"><Link href="/">Главная</Link><span>/</span><Link href="/events">События</Link></div>
+          <div className="breadcrumbs">
+            <Link href="/">Главная</Link>
+            <span>/</span>
+            <Link href="/events">События</Link>
+          </div>
           <div>
-            <span className="status-pill"><i className={`status-dot status-${event.status}`} />{event.statusLabel}</span>
+            <span className="status-pill">
+              <i className={`status-dot status-${event.status}`} />
+              {event.statusLabel}
+            </span>
             <h1 className="detail-title">{event.title}</h1>
             <div className="detail-meta">
-              <span><CalendarIcon />{event.date}</span>
-              <span><MapPinIcon />{event.place}</span>
+              <span>
+                <CalendarIcon />
+                {event.date}
+              </span>
+              <span>
+                <MapPinIcon />
+                {event.place}
+              </span>
               <span>{event.format}</span>
             </div>
           </div>
@@ -45,12 +64,14 @@ export default async function EventPage({ params }) {
         <div className="detail-intro">
           <span className="eyebrow eyebrow-dark">Событие сезона</span>
           <h2>Твоя дистанция начинается здесь</h2>
-          <p>
+          <p className="mb-5">
             {event.title} объединяет спортивный вызов, атмосферу большого
             праздника и красоту северного маршрута. Страница показывает
             направление будущего полноценного раздела события.
           </p>
-          <Link className="button button-dark" href="/contacts">Задать вопрос <ArrowIcon /></Link>
+          <Link className="button button-dark" href="/contacts">
+            Задать вопрос <ArrowIcon />
+          </Link>
         </div>
         <div>
           <span className="eyebrow eyebrow-dark">Дистанции</span>
@@ -59,12 +80,30 @@ export default async function EventPage({ params }) {
             {event.distances.map((distance, index) => (
               <div className="distance-row" key={distance}>
                 <strong>{distance}</strong>
-                <span>{index < 2 ? "Детский старт" : index === event.distances.length - 1 ? "Главная дистанция" : "Открытая дистанция"}</span>
-                <small>{index < 2 ? "для юных участников" : "маршрут и условия уточняются"}</small>
+                <span>
+                  {index < 2
+                    ? "Детский старт"
+                    : index === event.distances.length - 1
+                      ? "Главная дистанция"
+                      : "Открытая дистанция"}
+                </span>
+                <small>
+                  {index < 2
+                    ? "для юных участников"
+                    : "маршрут и условия уточняются"}
+                </small>
               </div>
             ))}
           </div>
-          <div className="map-placeholder"><strong>Карта маршрута</strong></div>
+          <div className="map-placeholder">
+            <Image
+              src="/media/map.png"
+              alt="Карта маршрута"
+              fill
+              priority
+              sizes="100vw"
+            />
+          </div>
         </div>
       </section>
     </>

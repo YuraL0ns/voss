@@ -30,16 +30,27 @@ export function SiteFooter() {
         </div>
         <div>
           <span>Мы на связи</span>
-          <a href="https://vk.com/" target="_blank" rel="noreferrer">
+          <a href="https://vk.com/voss35" target="_blank" rel="noreferrer">
             ВКонтакте <ArrowIcon />
           </a>
-          <a href="https://t.me/" target="_blank" rel="noreferrer">
+          <a href="https://t.me/voss35" target="_blank" rel="noreferrer">
             Telegram <ArrowIcon />
+          </a>
+          <a href="https://max.ru/voss35" target="_blank" rel="noreferrer">
+            Макс <ArrowIcon />
           </a>
         </div>
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} АНО «ВоСС»</span>
+
+        <a
+          href="https://novacraft-studio.ru/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          © 2026 | NovaCraft Studio
+        </a>
       </div>
     </footer>
   );

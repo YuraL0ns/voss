@@ -11,7 +11,7 @@ const links = [
   { href: "/posts", label: "Публикации" },
   { href: "/ambassadors", label: "Амбассадоры" },
   { href: "/team", label: "Команда" },
-  { href: "/volunteer", label: "Волонтёы" },
+  { href: "/volunteer", label: "Волонтёры" },
   { href: "/about", label: "О нас" },
   { href: "/contacts", label: "Контакты" },
 ];
