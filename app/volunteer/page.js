@@ -1,7 +1,7 @@
 import { VolunteerForm } from "@/components/volunteer-form";
 
 export const metadata = {
-  title: "Стать волонтёром",
+  title: "Волонтёрам",
   description:
     "Присоединиться к команде волонтёров спортивных событий ВоСС.",
 };
@@ -27,7 +27,7 @@ export default function VolunteerPage() {
       <section className="page-hero volunteer-hero page-gutter">
         <div>
           <span className="eyebrow">Стань частью команды</span>
-          <h1 className="page-title">Волонтёры</h1>
+          <h1 className="page-title">Волонтёрам</h1>
         </div>
         <p>
           За каждым ярким стартом стоят люди, которые встречают участников,

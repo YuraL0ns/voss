@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowIcon, MapPinIcon } from "./icons";
 
 export function EventCard({ event, featured = false }) {
+  const registrationHref = event.registrationUrl || `/events/${event.slug}#distances`;
+
   return (
     <article className={`event-card accent-${event.accent} ${featured ? "event-card-featured" : ""}`}>
       <Link className="event-card-image" href={`/events/${event.slug}`} aria-label={`О событии ${event.title}`}>
@@ -19,9 +21,14 @@ export function EventCard({ event, featured = false }) {
         <div className="distance-list">
           {event.distances.map((distance) => <span key={distance}>{distance}</span>)}
         </div>
-        <Link className="event-card-link" href={`/events/${event.slug}`}>
-          О событии <ArrowIcon />
-        </Link>
+        <div className="event-card-actions">
+          <Link className="event-card-link" href={`/events/${event.slug}`}>
+            О событии <ArrowIcon />
+          </Link>
+          <Link className="event-registration-link" href={registrationHref}>
+            Регистрация <ArrowIcon />
+          </Link>
+        </div>
       </div>
     </article>
   );

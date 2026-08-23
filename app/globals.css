@@ -2440,6 +2440,100 @@ textarea.field {
   .legal-copy p { text-align: left; }
 }
 
+/* Responsive refinements: events, contacts and values */
+.event-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+}
+
+.event-card-actions .event-card-link,
+.event-registration-link {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+
+.event-card-actions .event-card-link {
+  border-top: 1px solid var(--line);
+}
+
+.event-registration-link {
+  border-color: var(--red);
+  color: #fff;
+  background: var(--red);
+}
+
+.event-card-actions svg {
+  width: 17px;
+  flex: none;
+}
+
+@media (max-width: 760px) {
+  .event-date-box {
+    top: 10px;
+    left: 10px;
+    width: 52px;
+    height: 52px;
+    border-radius: 11px;
+  }
+
+  .event-date-box strong {
+    font-size: 23px;
+  }
+
+  .event-date-box small {
+    margin-top: 2px;
+    font-size: 8px;
+  }
+
+  .contact-card {
+    min-height: auto;
+    gap: 18px;
+    padding: 24px;
+  }
+
+  .contact-card a {
+    min-height: 50px;
+  }
+
+  .schedule-card {
+    gap: 16px;
+  }
+
+  .value-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .value-card {
+    min-height: 0;
+    padding: 26px;
+  }
+
+  .value-card h3 {
+    margin-top: 25px;
+  }
+}
+
+@media (max-width: 390px) {
+  .event-card-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 600px) {
   .contact-strip-form {
     grid-template-columns: 1fr;
