@@ -82,13 +82,13 @@ export default async function EventPage({ params }) {
             {event.distances.map((distance, index) => (
               <div className="distance-row" key={distance}>
                 <strong>{distance}</strong>
-                <span>
-                  {index < 2
-                    ? "Детский старт"
-                    : index === event.distances.length - 1
-                      ? "Главная дистанция"
-                      : "Открытая дистанция"}
-                </span>
+                <Link
+                  className="distance-register"
+                  href={event.registrationLinks?.[distance] || event.registrationUrl || `/contacts?event=${event.slug}&distance=${encodeURIComponent(distance)}`}
+                  aria-label={`Регистрация на дистанцию ${distance}`}
+                >
+                  Регистрация
+                </Link>
                 <small>
                   {index < 2
                     ? "для юных участников"
