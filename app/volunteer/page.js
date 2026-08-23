@@ -38,7 +38,7 @@ export default function VolunteerPage() {
       <section className="volunteer-intro page-gutter">
         <div>
           <span className="eyebrow eyebrow-dark">Кому мы рады</span>
-          <h2>Ответственным и энергичным помощникам</h2>
+          <h2 className="content-heading">Ответственным и энергичным помощникам</h2>
         </div>
         <div className="volunteer-lists">
           <div>

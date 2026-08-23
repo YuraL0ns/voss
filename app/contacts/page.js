@@ -1,5 +1,5 @@
 import { ContactForm } from "@/components/contact-form";
-import { ArrowIcon, CalendarIcon, MapPinIcon } from "@/components/icons";
+import { ArrowIcon, CalendarIcon } from "@/components/icons";
 
 export const metadata = {
   title: "Контакты",
@@ -16,7 +16,7 @@ export default function ContactsPage() {
         </div>
         <p>
           Вопрос о старте, идея партнёрства или желание помочь команде?
-          Выбери удобный канал — этот экран пока показывает будущую структуру.
+          Выбери удобный канал связи — команда ответит на вопрос и поможет найти нужную информацию.
         </p>
       </section>
       <section className="page-section page-gutter">
@@ -42,17 +42,13 @@ export default function ContactsPage() {
               <div><dt>Воскресенье</dt><dd>Выходной</dd></div>
             </dl>
           </article>
-          <article className="contact-card">
-            <span>Точка движения</span>
-            <div className="contact-card-main"><div className="contact-icon"><MapPinIcon /></div><h2>Вологда<br />Русский Север</h2></div>
-          </article>
         </div>
       </section>
       <section className="contact-form page-gutter">
         <div>
           <span className="eyebrow eyebrow-dark">Обратная связь</span>
           <h2 className="content-heading">Давай обсудим</h2>
-          <p className="prose">Форма работает в демонстрационном режиме и не отправляет данные.</p>
+          <p className="prose">Опишите вопрос подробнее и оставьте контакты для ответа команды ВоСС.</p>
         </div>
         <ContactForm />
       </section>

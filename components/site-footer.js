@@ -18,15 +18,15 @@ export function SiteFooter() {
         <div>
           <span>Сайт</span>
           <Link href="/events">События</Link>
-          <Link href="/posts">Публикации</Link>
-          <Link href="/team">Команда</Link>
           <Link href="/about">О нас</Link>
+          <Link href="/posts">Публикации</Link>
+          <Link href="/merch">Магазин</Link>
         </div>
         <div>
           <span>Сообщество</span>
           <Link href="/ambassadors">Амбассадоры</Link>
           <Link href="/volunteer">Волонтёры</Link>
-          <Link href="/contacts">Партнёрам</Link>
+          <Link href="/partners">Партнёрам</Link>
         </div>
         <div>
           <span>Мы на связи</span>
@@ -39,6 +39,11 @@ export function SiteFooter() {
           <a href="https://max.ru/voss35" target="_blank" rel="noreferrer">
             Макс <ArrowIcon />
           </a>
+        </div>
+        <div>
+          <span>Документы</span>
+          <Link href="/rules">Правила сайта</Link>
+          <Link href="/privacy">Персональные данные</Link>
         </div>
       </div>
       <div className="footer-bottom">

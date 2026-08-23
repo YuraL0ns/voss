@@ -1,5 +1,5 @@
-import { EventCard } from "@/components/event-card";
-import { events } from "@/lib/content";
+import { EventArchive } from "@/components/event-archive";
+import { getOrderedEvents } from "@/lib/content";
 
 export const metadata = {
   title: "События",
@@ -7,6 +7,7 @@ export const metadata = {
 };
 
 export default function EventsPage() {
+  const events = getOrderedEvents();
   return (
     <>
       <section className="page-hero page-gutter">
@@ -20,16 +21,7 @@ export default function EventsPage() {
         </p>
       </section>
       <section className="page-section page-gutter">
-        <div className="filter-row" aria-label="Фильтры событий">
-          <button className="filter-chip active" type="button">Все события</button>
-          <button className="filter-chip" type="button">Трейлы</button>
-          <button className="filter-chip" type="button">Шоссе</button>
-          <button className="filter-chip" type="button">Семейные</button>
-          <button className="filter-chip" type="button">Прошедшие</button>
-        </div>
-        <div className="event-grid">
-          {events.map((event) => <EventCard event={event} key={event.slug} />)}
-        </div>
+        <EventArchive events={events} />
       </section>
     </>
   );

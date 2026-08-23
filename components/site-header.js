@@ -8,11 +8,10 @@ import { ArrowIcon, MenuIcon } from "./icons";
 
 const links = [
   { href: "/events", label: "События" },
-  { href: "/posts", label: "Публикации" },
-  { href: "/ambassadors", label: "Амбассадоры" },
-  { href: "/team", label: "Команда" },
-  { href: "/volunteer", label: "Волонтёры" },
   { href: "/about", label: "О нас" },
+  { href: "/ambassadors", label: "Амбассадоры" },
+  { href: "/volunteer", label: "Волонтёры" },
+  { href: "/merch", label: "Магазин" },
   { href: "/contacts", label: "Контакты" },
 ];
 
@@ -49,14 +48,7 @@ export function SiteHeader() {
             priority
           />
         </span>
-        <span>
-          <strong>ВоСС</strong>
-          <small>
-            Спортивные события
-            <br />
-            Вологодской области
-          </small>
-        </span>
+        <small className="brand-slogan">Спортивные события<br />Вологодской области</small>
       </Link>
       <nav className="desktop-nav" aria-label="Основная навигация">
         {links.map((link) => (

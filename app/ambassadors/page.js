@@ -23,7 +23,7 @@ export default function AmbassadorsPage() {
       </section>
       <section className="page-section page-gutter">
         <div className="people-grid">
-          {ambassadors.map((person) => (
+          {[...ambassadors].sort((a, b) => a.rank - b.rank).map((person) => (
             <Link className="person-card" href={`/ambassadors/${person.slug}`} key={person.name}>
               <Image src={person.image} alt={person.name} fill sizes="(max-width: 760px) 100vw, 33vw" />
               <div className="person-card-content">

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowIcon } from "@/components/icons";
+import { VkIcon } from "@/components/vk-icon";
 import { ambassadors, getAmbassador } from "@/lib/content";
 
 export function generateStaticParams() {
@@ -65,7 +66,7 @@ export default async function AmbassadorPage({ params }) {
             rel="noopener noreferrer"
           >
             <div>
-              <span className="ambassador-social-icon">VK</span>
+              <span className="ambassador-social-icon"><VkIcon /></span>
 
               <div>
                 <small>ВКонтакте</small>

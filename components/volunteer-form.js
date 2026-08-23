@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowIcon } from "./icons";
+import { ConsentField } from "./consent-field";
 
 export function VolunteerForm() {
   const [sent, setSent] = useState(false);
@@ -16,10 +17,7 @@ export function VolunteerForm() {
       <div className="form-success" role="status">
         <span className="eyebrow eyebrow-dark">Заявка заполнена</span>
         <h2 className="content-heading">Спасибо за желание помочь</h2>
-        <p className="prose">
-          Это демонстрационный режим. В рабочей версии заявка поступит
-          координатору волонтёров.
-        </p>
+        <p className="prose">Координатор волонтёров ознакомится с анкетой и свяжется с вами перед ближайшим подходящим событием.</p>
         <button className="button button-outline" type="button" onClick={() => setSent(false)}>
           Заполнить ещё раз
         </button>
@@ -53,10 +51,7 @@ export function VolunteerForm() {
         <span>Почему вы хотите стать волонтёром?</span>
         <textarea className="field" name="reason" rows="5" required />
       </label>
-      <label className="consent-field field-wide">
-        <input name="consent" type="checkbox" required />
-        <span>Согласен на обработку персональных данных</span>
-      </label>
+      <ConsentField className="field-wide" />
       <button className="button button-dark field-wide" type="submit">
         Отправить заявку <ArrowIcon />
       </button>

@@ -2,47 +2,41 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowIcon,
-  BirdPattern,
   CalendarIcon,
   MapPinIcon,
 } from "@/components/icons";
 import { EventCard } from "@/components/event-card";
-import { events, posts } from "@/lib/content";
+import { eventStories, getFeaturedEvent, getOrderedEvents, posts } from "@/lib/content";
 import SliderHome from "@/components/slider-home";
-
-const preventDefault = (event) => {
-  event.preventDefault();
-};
+import { PostCard } from "@/components/post-card";
+import { ConsentField } from "@/components/consent-field";
 
 export default function HomePage() {
+  const orderedEvents = getOrderedEvents();
+  const featuredEvent = getFeaturedEvent();
   return (
     <>
       <section className="hero-grid page-gutter">
         <div className="hero-copy grain-panel">
           <div className="eyebrow">Спортивное движение региона</div>
-          <h1 className="display-title">
-            Север
-            <span>движется</span>
-            вместе
-          </h1>
+          <h1 className="display-title">Живи.<span>Беги.</span>Достигай.</h1>
           <p className="hero-lead">
             ВоСС объединяет людей, города и поколения через большие спортивные
             события Вологодской области.
           </p>
           <div className="hero-actions">
             <Link className="button button-light" href="/events">
-              Выбрать старт <ArrowIcon />
+              Найти старт <ArrowIcon />
             </Link>
             <Link className="text-link text-link-light" href="/about">
               Познакомиться с ВоСС
             </Link>
           </div>
-          <BirdPattern className="hero-bird" />
         </div>
 
-        <Link className="hero-event" href={`/events/${events[0].slug}`}>
+        <Link className="hero-event" href={`/events/${featuredEvent.slug}`}>
           <Image
-            src={events[0].image}
+            src={featuredEvent.image}
             alt="Участники спортивного старта ВоСС"
             fill
             priority
@@ -53,20 +47,20 @@ export default function HomePage() {
             <span className="status-pill">
               <i className="status-dot status-open" /> Регистрация открыта
             </span>
-            <span className="event-index">01 / 05</span>
+            <span className="event-index">01 / {String(orderedEvents.length).padStart(2, "0")}</span>
           </div>
           <div className="hero-event-bottom">
             <div className="hero-event-date">
-              <strong>11</strong>
+              <strong>{featuredEvent.day}</strong>
               <span>
-                июля
+                {featuredEvent.month}
                 <br />
                 2026
               </span>
             </div>
             <div>
-              <span className="event-format">Трейл · Центр YES</span>
-              <h2>ЛетоТрейл</h2>
+              <span className="event-format">{featuredEvent.format}</span>
+              <h2>{featuredEvent.title}</h2>
             </div>
             <span className="round-arrow">
               <ArrowIcon />
@@ -74,13 +68,7 @@ export default function HomePage() {
           </div>
         </Link>
 
-        <div className="hero-note">
-          <span className="hero-note-mark">9</span>
-          <p>лет создаём события, которые становятся частью истории региона</p>
-        </div>
       </section>
-
-      <SliderHome />
 
       <section className="section page-gutter">
         <div className="section-heading">
@@ -100,8 +88,8 @@ export default function HomePage() {
           </Link>
         </div>
         <div className="event-grid">
-          {events.slice(0, 4).map((event, index) => (
-            <EventCard event={event} featured={index === 0} key={event.slug} />
+          {orderedEvents.map((event) => (
+            <EventCard event={event} key={event.slug} />
           ))}
         </div>
       </section>
@@ -124,8 +112,16 @@ export default function HomePage() {
             <span>лет движения</span>
           </article>
           <article>
-            <strong>6</strong>
+            <strong>2017</strong>
+            <span>начало работы ВоСС</span>
+          </article>
+          <article>
+            <strong>8</strong>
             <span>стартов в сезоне</span>
+          </article>
+          <article>
+            <strong>200+</strong>
+            <span>городов России</span>
           </article>
           <article>
             <strong>4+</strong>
@@ -156,7 +152,7 @@ export default function HomePage() {
               <span>01</span>Амбассадоры
               <ArrowIcon />
             </Link>
-            <a href="https://t.me/" target="_blank" rel="noreferrer">
+            <a href="https://vk.com/voss35" target="_blank" rel="noreferrer">
               <span>02</span>Беговой чат
               <ArrowIcon />
             </a>
@@ -167,6 +163,13 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <section className="history-section page-gutter">
+        <div className="section-heading compact"><div><span className="eyebrow eyebrow-dark">Как это было</span><h2>Истории наших стартов</h2></div><Link className="button button-outline" href="/posts">Все материалы <ArrowIcon /></Link></div>
+        <div className="history-grid">{eventStories.map((story) => <article className="history-card" key={`${story.title}-${story.meta}`}><Image src={story.image} alt={story.title} fill sizes="(max-width:760px) 50vw, 25vw" /><div><span>{story.meta}</span><h3>{story.title}</h3></div></article>)}</div>
+      </section>
+
+      <SliderHome />
 
       <section className="section page-gutter">
         <div className="section-heading compact">
@@ -182,31 +185,8 @@ export default function HomePage() {
             Все публикации <ArrowIcon />
           </Link>
         </div>
-        <div className="post-grid">
-          {posts.map((post, index) => (
-            <Link
-              className={`post-card post-card-${index + 1}`}
-              href={`/posts/${post.slug}`}
-              key={post.slug}
-            >
-              <div className="post-image">
-                <Image
-                  src={post.image}
-                  alt=""
-                  fill
-                  sizes="(max-width: 800px) 100vw, 40vw"
-                />
-              </div>
-              <div className="post-meta">
-                <span>{post.category}</span>
-                <time>{post.date}</time>
-              </div>
-              <h3>{post.title}</h3>
-              <span className="post-arrow">
-                <ArrowIcon />
-              </span>
-            </Link>
-          ))}
+        <div className="post-list-home">
+          {posts.slice(0, 3).map((post) => <PostCard compact post={post} key={post.slug} />)}
         </div>
       </section>
 
@@ -248,11 +228,7 @@ export default function HomePage() {
             </label>
 
             <div className="contact-strip-form-bottom">
-              <label className="contact-strip-consent">
-                <input type="checkbox" name="consent" required />
-
-                <span>Принимаю условия обработки персональных данных</span>
-              </label>
+              <ConsentField className="contact-strip-consent" />
 
               <button className="button button-light" type="submit">
                 Отправить

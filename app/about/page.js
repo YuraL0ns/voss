@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/icons";
+import { TeamCard } from "@/components/team-card";
+import { TeamApplicationForm } from "@/components/team-application-form";
+import { team } from "@/lib/content";
 
 export const metadata = {
   title: "О нас",
@@ -35,6 +38,19 @@ export default function AboutPage() {
           </article>
           <div className="about-photo"><Image src="/media/events/hero.jpg" alt="Участники события ВоСС" fill sizes="(max-width: 760px) 100vw, 50vw" /></div>
         </div>
+      </section>
+      <section className="team-section page-gutter" id="team">
+        <div className="section-heading team-heading">
+          <div><span className="eyebrow eyebrow-dark">Люди за стартовой линией</span><h2>Те, кто делает ВоСС</h2></div>
+          <p>Восемь направлений работы и одна общая задача — создавать события, на которые хочется возвращаться.</p>
+        </div>
+        <div className="team-grid">
+          {team.map((person, index) => <TeamCard person={person} index={index} key={person.name} />)}
+        </div>
+      </section>
+      <section className="join-team page-gutter">
+        <div><span className="eyebrow">Хочу в команду</span><h2 className="content-heading">Создавай события вместе с ВоСС</h2><p>Расскажите, какое направление вам близко и чем вы хотите быть полезны команде.</p></div>
+        <TeamApplicationForm />
       </section>
       <section className="page-section page-gutter">
         <span className="eyebrow eyebrow-dark">Что для нас важно</span>
