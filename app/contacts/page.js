@@ -23,13 +23,13 @@ export default function ContactsPage() {
         <div className="contact-card-grid">
           <article className="contact-card blue">
             <span>Социальная сеть</span>
-            <a href="https://vk.com/" target="_blank" rel="noreferrer">
+            <a href="https://vk.com/voss35" target="_blank" rel="noreferrer">
               <div className="contact-card-main"><div className="contact-icon">VK</div><h2>ВКонтакте</h2></div><ArrowIcon />
             </a>
           </article>
           <article className="contact-card">
             <span>Беговое сообщество</span>
-            <a href="https://t.me/" target="_blank" rel="noreferrer">
+            <a href="https://vk.com/voss35" target="_blank" rel="noreferrer">
               <div className="contact-card-main"><div className="contact-icon">TG</div><h2>Telegram</h2></div><ArrowIcon />
             </a>
           </article>
@@ -41,6 +41,12 @@ export default function ContactsPage() {
               <div><dt>Суббота</dt><dd>Выходной</dd></div>
               <div><dt>Воскресенье</dt><dd>Выходной</dd></div>
             </dl>
+          </article>
+          <article className="contact-card max-card">
+            <span>Мессенджер</span>
+            <a href="https://vk.com/voss35" target="_blank" rel="noreferrer">
+              <div className="contact-card-main"><div className="contact-icon">MAX</div><h2>Макс</h2></div><ArrowIcon />
+            </a>
           </article>
         </div>
       </section>
