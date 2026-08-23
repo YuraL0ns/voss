@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowIcon, CalendarIcon, MapPinIcon } from "@/components/icons";
+import { RouteMap } from "@/components/route-map";
 import { events, getEvent } from "@/lib/content";
 
 export function generateStaticParams() {
@@ -91,21 +92,13 @@ export default async function EventPage({ params }) {
                 </Link>
                 <small>
                   {index < 2
-                    ? "для юных участников"
-                    : "маршрут и условия уточняются"}
+                    ? "Для юных участников"
+                    : "Маршрут и условия уточняются"}
                 </small>
               </div>
             ))}
           </div>
-          <div className="map-placeholder">
-            <Image
-              src="/media/map.png"
-              alt="Карта маршрута"
-              fill
-              priority
-              sizes="100vw"
-            />
-          </div>
+          <RouteMap gpxUrl={event.gpxUrl} />
         </div>
       </section>
       <section className="event-info-sections">
@@ -121,7 +114,7 @@ export default async function EventPage({ params }) {
         </div>
       </section>
       </div>
-      <aside className="event-toc"><span>На этой странице</span><nav><a href="#overview">О событии</a><a href="#distances">Дистанции и карта</a><a href="#history">Как это было</a><a href="#route">Как добраться</a><a href="#stay">Где остановиться</a><a href="#program">Программа</a><a href="#documents">Документы</a></nav></aside>
+      <details className="event-toc" open><summary><span>На этой странице</span><i aria-hidden="true">+</i></summary><nav><a href="#overview">О событии</a><a href="#distances">Дистанции и маршрут</a><a href="#history">Как это было</a><a href="#route">Как добраться</a><a href="#stay">Где остановиться</a><a href="#program">Программа</a><a href="#documents">Документы</a></nav></details>
       </div>
     </>
   );
